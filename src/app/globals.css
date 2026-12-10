@@ -1,0 +1,412 @@
+@import "tailwindcss";
+
+/* =========================================
+   TANDAVA LEELA - OFFICIAL DESIGN SYSTEM
+   Inspired by Indian Classical Dance Artwork
+========================================= */
+
+:root {
+  --background: #F8F5E6;
+  --foreground: #49382E;
+
+  --ivory: #F8F5E6;
+  --cream: #FFFDF3;
+  --sandalwood: #E9DDBF;
+
+  --red: #B83A3A;
+  --deep-red: #8E292F;
+  --light-red: #F5E1D9;
+
+  --yellow: #E5B83F;
+  --gold: #C49A3A;
+  --pale-gold: #EEE9C9;
+
+  --brown: #49382E;
+  --muted-brown: #796653;
+
+  --border-color: #E5D5AE;
+
+  /* Portal-specific accents */
+  --admin-accent: #B83A3A;
+  --student-accent: #D69B27;
+  --parent-accent: #A83B3B;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-sandalwood: var(--sandalwood);
+
+  --color-red: var(--red);
+  --color-deep-red: var(--deep-red);
+  --color-light-red: var(--light-red);
+
+  --color-yellow: var(--yellow);
+  --color-gold: var(--gold);
+  --color-pale-gold: var(--pale-gold);
+
+  --color-brown: var(--brown);
+  --color-muted-brown: var(--muted-brown);
+
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+/* GLOBAL */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADINGS */
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* PORTAL BACKGROUNDS */
+
+.portal-admin,
+.portal-student,
+.portal-parent {
+  min-height: 100vh;
+  background: var(--ivory);
+  color: var(--brown);
+}
+
+/* ADMIN */
+
+.portal-admin {
+  --portal-accent: var(--admin-accent);
+}
+
+/* STUDENT */
+
+.portal-student {
+  --portal-accent: var(--student-accent);
+}
+
+/* PARENT */
+
+.portal-parent {
+  --portal-accent: var(--parent-accent);
+}
+
+/* SIDEBAR */
+
+.portal-sidebar {
+  background: var(--red);
+  color: var(--cream);
+  border-right: 2px solid var(--gold);
+}
+
+/* CARDS */
+
+.portal-card {
+  background: var(--cream);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(73, 56, 46, 0.06);
+}
+
+/* BUTTONS */
+
+.portal-button {
+  background: var(--red);
+  color: white;
+  border: 1px solid var(--gold);
+  padding: 11px 20px;
+  border-radius: 6px;
+  transition: 0.25s ease;
+}
+
+.portal-button:hover {
+  background: var(--deep-red);
+  box-shadow: 0 4px 12px rgba(184, 58, 58, 0.18);
+}
+
+.portal-button-secondary {
+  background: var(--yellow);
+  color: var(--brown);
+  border: 1px solid var(--gold);
+}
+
+/* DECORATIVE DETAILS */
+
+.gold-border {
+  border: 1px solid var(--gold);
+}
+
+.classical-divider {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--gold),
+    var(--red),
+    var(--gold),
+    transparent
+  );
+}
+
+.classical-panel {
+  background: linear-gradient(
+    135deg,
+    var(--cream),
+    var(--sandalwood)
+  );
+}
+
+/* LINKS */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* IMAGES */
+
+img {
+  max-width: 100%;
+}
+
+.dance-image {
+  transition: transform 0.5s ease;
+}
+
+.dance-image:hover {
+  transform: scale(1.04);
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--brown);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* RESPONSIVE & TOUCH-FRIENDLY EXPERIENCE */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* Prevent iOS Safari from zooming when a form field receives focus. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  button,
+  a[role="button"] {
+    min-height: 42px;
+  }
+
+  .portal-card {
+    border-radius: 12px;
+  }
+
+  /* Keep wide data tables usable without squeezing their columns. */
+  table {
+    max-width: 100%;
+  }
+
+  /* Keep dialogs inside the visible screen and allow their contents to scroll. */
+  [role="dialog"] {
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .portal-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Tablets: use comfortable page gutters without wasting screen width. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  main,
+  section {
+    min-width: 0;
+  }
+}
+
+/* Respect device safe areas on phones with display cutouts. */
+@supports (padding: max(0px)) {
+  @media (max-width: 767px) {
+    .portal-sidebar {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* =========================================
+   TANDAVA LEELA — HOMEPAGE ARTWORK
+   Append this section to src/app/globals.css
+========================================= */
+
+.tandava-public-page {
+  isolation: isolate;
+}
+
+.tandava-scroll-art {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.13;
+}
+
+.tandava-scroll-art img {
+  position: absolute;
+  display: block;
+  height: auto;
+  object-fit: contain;
+  filter: saturate(0.82);
+  mix-blend-mode: multiply;
+}
+
+.tandava-scroll-art-left {
+  left: max(-5rem, -5vw);
+  bottom: 2vh;
+  width: clamp(150px, 23vw, 340px);
+  max-height: 78vh;
+  object-position: bottom left;
+}
+
+.tandava-scroll-art-right {
+  right: max(-4rem, -4vw);
+  top: 14vh;
+  width: clamp(150px, 22vw, 320px);
+  max-height: 55vh;
+  object-position: top right;
+}
+
+/* Certificate tiles gently rise and settle, with staggered timing. */
+.certificate-float {
+  animation: certificate-float 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.certificate-float:nth-child(2n) {
+  animation-delay: -2.1s;
+}
+
+.certificate-float:nth-child(3n) {
+  animation-delay: -4.2s;
+}
+
+.certificate-float:hover,
+.certificate-float:focus-visible {
+  animation-play-state: paused;
+}
+
+@keyframes certificate-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-0.35deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(0.35deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .tandava-scroll-art {
+    opacity: 0.075;
+  }
+
+  .tandava-scroll-art-left {
+    left: -4.5rem;
+    bottom: 3vh;
+    width: 42vw;
+    max-height: 55vh;
+  }
+
+  .tandava-scroll-art-right {
+    right: -4rem;
+    top: 20vh;
+    width: 38vw;
+    max-height: 35vh;
+  }
+
+  .certificate-float {
+    animation-duration: 6s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-float {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .tandava-scroll-art {
+    position: absolute;
+  }
+}
