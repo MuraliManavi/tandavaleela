@@ -81,13 +81,13 @@ export default function Home() {
 
   // These are the original certificate photographs supplied for the academy.
   const certificates = [
-    { src: "/certificates/IMG_20261204_185854.webp", title: "Dance Appreciation Certificate" },
-    { src: "/certificates/IMG_20261204_185807.webp", title: "Dance & Cultural Recognition" },
-    { src: "/certificates/IMG_20261204_185656.webp", title: "Classical Dance Certificate" },
-    { src: "/certificates/IMG_20261204_185738.webp", title: "Certificate of Participation" },
-    { src: "/certificates/IMG_20261204_185956.webp", title: "Traditional Arts Recognition" },
-    { src: "/certificates/IMG_20261204_185929.webp", title: "Dance Achievement Certificate" },
-    { src: "/certificates/IMG_20261204_185611.webp", title: "Cultural Award & Recognition" },
+    { src: "/IMG_20261204_185854.webp", title: "Dance Appreciation Certificate" },
+    { src: "/IMG_20261204_185807.webp", title: "Dance & Cultural Recognition" },
+    { src: "/IMG_20261204_185656.webp", title: "Classical Dance Certificate" },
+    { src: "/IMG_20261204_185738.webp", title: "Certificate of Participation" },
+    { src: "/IMG_20261204_185956.webp", title: "Traditional Arts Recognition" },
+    { src: "/IMG_20261204_185929.webp", title: "Dance Achievement Certificate" },
+    { src: "/IMG_20261204_185611.webp", title: "Cultural Award & Recognition" },
   ];
 
   // Load saved demo data
