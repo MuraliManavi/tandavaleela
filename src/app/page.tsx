@@ -867,7 +867,7 @@ export default function Home() {
 
             <div className="relative overflow-hidden rounded-t-full border-[8px] border-[#fffaf0] shadow-2xl">
               <img
-                src="/images/tandava-dancers.webp"
+                src="/images/kuchipudi.webp"
                 alt="Classical dance performance"
                 className="h-[600px] w-full object-cover"
               />
